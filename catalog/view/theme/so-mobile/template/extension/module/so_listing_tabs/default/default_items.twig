@@ -120,9 +120,11 @@
         <span><i class="fa fa-cart-plus" aria-hidden="true"></i> {{ objlang.get('button_cart') }}</span>
     </button>
     {% endif %}
-
+<pre>
+    {{ product|json_encode(constant('JSON_PRETTY_PRINT')) }}
+</pre>
     {% if product.display_custom_quote == 1 %}
-    <button type="button" class="btn btn-button" onclick="openModal({{ product.product_id }}, '{{ product.name|e('js') }}')" title="Get Your Custom Quote" style="background-color: #d9534f; color: white; padding: 8px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 11px; white-space: nowrap;">
+    <button type="button" class="btn btn-button" onclick="openMobileModal({{ product.product_id }}, '{{ product.name|e('js') }}')" title="Get Your Custom Quote" style="background-color: #d9534f; color: white; padding: 8px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 11px; white-space: nowrap;">
         <span><i class="fa fa-cart-plus" aria-hidden="true"></i> Get Custom Quote</span>
     </button>
     {% endif %}
@@ -322,8 +324,9 @@
 <script>
 var _mcHomeFormReady = false;
 
-function openModal(productId, productName) {
+function openMobileModal(productId, productName) {
     productName = productName || '';
+    console.log("prod name",productName);
 
     $('#mcHomeQuoteProductLabel').val(productName);
 
