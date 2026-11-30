@@ -103,7 +103,6 @@
     and clinical justification documents.
   </p>
 
-  {# HubSpot form: Health Professional documents request — product_name set as hidden field in onFormReady. #}
   <div id="hubspotForm-health-pro" class="hubspot-form-embed"></div>
   <script charset="utf-8" type="text/javascript" src="//js-ap1.hsforms.net/forms/embed/v2.js"></script>
   <script>
@@ -111,23 +110,7 @@
       portalId: "443388967",
       formId: "8ae8be69-8ca3-47c1-bb8c-a0d28fb563df",
       region: "ap1",
-      target: "#hubspotForm-health-pro",
-      onFormReady: function() {
-        var titleEl = document.querySelector('.title-product h1') || document.querySelector('h1');
-        var productName = titleEl ? titleEl.textContent.trim() : '';
-        function trySet() {
-          var c = document.getElementById('hubspotForm-health-pro');
-          var el = c ? c.querySelector('input[name="product_name"]') : null;
-          if (!el) { try { var f = c.querySelector('iframe'); el = f.contentDocument.querySelector('input[name="product_name"]'); } catch(e){} }
-          if (!el) return false;
-          var ns = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-          ns.call(el, productName);
-          el.dispatchEvent(new Event('input', { bubbles: true }));
-          el.dispatchEvent(new Event('change', { bubbles: true }));
-          return true;
-        }
-        if (!trySet()) { setTimeout(trySet, 500); setTimeout(trySet, 1500); }
-      }
+      target: "#hubspotForm-health-pro"
     });
   </script>
 </div>

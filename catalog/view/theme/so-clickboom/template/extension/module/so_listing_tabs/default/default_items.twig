@@ -223,37 +223,23 @@
                     <h4 class="modal-title" id="customQuoteModalLabel">Get Your Custom Quote</h4>
                 </div>
                 <div class="modal-body">
-                    {# HubSpot form: Request a Quote (55944d41) — selected product passed via openModal() #}
+                    <div style="margin-bottom:12px;">
+                        <label style="font-weight:600;font-size:13px;color:#555;">Product</label>
+                        <input type="text" id="mcHomeQuoteProductLabel" class="form-control" value="" readonly style="background:#f5f5f5;color:#333;cursor:default;font-weight:500;">
+                    </div>
                     <div id="hubspotForm-custom-quote-home" class="hubspot-form-embed"></div>
                     <script charset="utf-8" type="text/javascript" src="//js-ap1.hsforms.net/forms/embed/v2.js"></script>
                     <script>
-                      var mcQuoteFormReady = false;
-                      function mcSetQuoteFields() {
-                        if (!mcQuoteFormReady) { return; }
-                        function setField(name, value) {
-                          var c = document.getElementById('hubspotForm-custom-quote-home');
-                          var el = c ? c.querySelector('input[name="' + name + '"]') : null;
-                          if (!el) { try { var f = c.querySelector('iframe'); el = f.contentDocument.querySelector('input[name="' + name + '"]'); } catch(e){} }
-                          if (!el) return false;
-                          var ns = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-                          ns.call(el, value);
-                          el.dispatchEvent(new Event('input', { bubbles: true }));
-                          el.dispatchEvent(new Event('change', { bubbles: true }));
-                          return true;
-                        }
-                        function tryAll() { return setField('product_name', window.mcQuoteProductName || ''); }
-                        if (!tryAll()) { setTimeout(tryAll, 500); setTimeout(tryAll, 1500); }
+                      function mcCreateHomeQuoteForm() {
+                        document.getElementById('hubspotForm-custom-quote-home').innerHTML = '';
+                        hbspt.forms.create({
+                          region: "ap1",
+                          portalId: "443388967",
+                          formId: "55944d41-a797-431d-b316-82e8b7a578bf",
+                          target: "#hubspotForm-custom-quote-home"
+                        });
                       }
-                      hbspt.forms.create({
-                        region: "ap1",
-                        portalId: "443388967",
-                        formId: "55944d41-a797-431d-b316-82e8b7a578bf",
-                        target: "#hubspotForm-custom-quote-home",
-                        onFormReady: function() {
-                          mcQuoteFormReady = true;
-                          mcSetQuoteFields();
-                        }
-                      });
+                      mcCreateHomeQuoteForm();
                     </script>
                     
                      
@@ -368,17 +354,25 @@
 
 <script>
 function openModal(productId, productName) {
-    // Store the clicked product so it is passed into the HubSpot form
-    window.mcQuoteProductId = productId;
-    window.mcQuoteProductName = productName || ('Product #' + productId);
+    productName = productName || ('Product #' + productId);
 
-    try {
-        if (typeof mcSetQuoteFields === 'function') {
-            mcSetQuoteFields();
-        }
-    } catch (e) { /* never block the modal from opening */ }
+    var u = new URL(window.location.href);
+    u.searchParams.set('product_name', productName);
+    u.searchParams.set('product_id', productId);
+    u.searchParams.set('product_url', window.location.href.split('?')[0]);
+    window.history.replaceState(null, '', u.toString());
+
+    var label = document.getElementById('mcHomeQuoteProductLabel');
+    if (label) { label.value = productName; }
+
+    if (typeof mcCreateHomeQuoteForm === 'function') { mcCreateHomeQuoteForm(); }
 
     $('#customQuoteModal').modal('show');
+
+    setTimeout(function() {
+        var orig = window.location.href.split('?')[0];
+        window.history.replaceState(null, '', orig);
+    }, 3000);
 }
 
 $(document).ready(function() {

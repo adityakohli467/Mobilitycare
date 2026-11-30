@@ -13,7 +13,10 @@
         <h4 class="modal-title">Find a local dealer</h4>
       </div>
       <div class="modal-body">
-        {# HubSpot form: Find a Local Dealer — hidden product_name set in onFormReady. #}
+        <div style="margin-bottom:12px;">
+            <label style="font-weight:600;font-size:13px;color:#555;">Product</label>
+            <input type="text" class="form-control" value="{{ heading_title|default('') }}" readonly style="background:#f5f5f5;color:#333;cursor:default;font-weight:500;">
+        </div>
         <div id="hubspotForm-find-dealer-modal" class="hubspot-form-embed"></div>
         <script charset="utf-8" type="text/javascript" src="//js-ap1.hsforms.net/forms/embed/v2.js"></script>
         <script>
@@ -21,26 +24,7 @@
             portalId: "443388967",
             formId: "9445e236-7201-4912-b620-a2b9e86f4f6e",
             region: "ap1",
-            target: "#hubspotForm-find-dealer-modal",
-            onFormReady: function() {
-              function setField(name, value) {
-                var c = document.getElementById('hubspotForm-find-dealer-modal');
-                var el = c ? c.querySelector('input[name="' + name + '"]') : null;
-                if (!el) { try { var f = c.querySelector('iframe'); el = f.contentDocument.querySelector('input[name="' + name + '"]'); } catch(e){} }
-                if (!el) return false;
-                var ns = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-                ns.call(el, value);
-                el.dispatchEvent(new Event('input', { bubbles: true }));
-                el.dispatchEvent(new Event('change', { bubbles: true }));
-                return true;
-              }
-              function tryAll() {
-                var ok = setField('product_name', "{{ heading_title|default('')|e('js') }}");
-                ok = setField('product_url', window.location.href) && ok;
-                return ok;
-              }
-              if (!tryAll()) { setTimeout(tryAll, 500); setTimeout(tryAll, 1500); }
-            }
+            target: "#hubspotForm-find-dealer-modal"
           });
         </script>
       </div>
