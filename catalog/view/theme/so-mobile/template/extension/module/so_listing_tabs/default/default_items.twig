@@ -336,8 +336,6 @@ function openModal(productId, productName) {
 
     var u = new URL(window.location.href);
     u.searchParams.set('product_name', productName);
-    u.searchParams.set('product_id', productId);
-    u.searchParams.set('product_url', window.location.href.split('?')[0]);
     window.history.replaceState(null, '', u.toString());
 
     var label = document.getElementById('mcHomeQuoteProductLabel');
@@ -348,8 +346,9 @@ function openModal(productId, productName) {
     $('#customQuoteModal').modal('show');
 
     setTimeout(function() {
-        var orig = window.location.href.split('?')[0];
-        window.history.replaceState(null, '', orig);
+        var clean = new URL(window.location.href);
+        clean.searchParams.delete('product_name');
+        window.history.replaceState(null, '', clean.toString());
     }, 3000);
 }
 

@@ -957,14 +957,11 @@ body.quote-modal-open .popup-marketing {
     </div>
 </div>
 
-{# Set URL params so HubSpot auto-fills hidden fields (works inside cross-origin iframes on mobile) #}
 <script>
 (function() {
     window._mcOrigUrl = window.location.href;
     var u = new URL(window.location.href);
     u.searchParams.set('product_name', "{{ heading_title|e('js') }}");
-    u.searchParams.set('product_id', "{{ product_id }}");
-    u.searchParams.set('product_url', window._mcOrigUrl);
     window.history.replaceState(null, '', u.toString());
 })();
 </script>
