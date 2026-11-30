@@ -112,20 +112,21 @@
       formId: "8ae8be69-8ca3-47c1-bb8c-a0d28fb563df",
       region: "ap1",
       target: "#hubspotForm-health-pro",
-      onFormReady: function($form) {
-        var formEl = ($form && $form.length) ? $form[0] : $form;
+      onFormReady: function() {
         var titleEl = document.querySelector('.title-product h1') || document.querySelector('h1');
         var productName = titleEl ? titleEl.textContent.trim() : '';
         function trySet() {
-          var el = formEl.querySelector('input[name="product_name"]');
+          var c = document.getElementById('hubspotForm-health-pro');
+          var el = c ? c.querySelector('input[name="product_name"]') : null;
+          if (!el) { try { var f = c.querySelector('iframe'); el = f.contentDocument.querySelector('input[name="product_name"]'); } catch(e){} }
           if (!el) return false;
-          var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-          nativeSetter.call(el, productName);
+          var ns = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+          ns.call(el, productName);
           el.dispatchEvent(new Event('input', { bubbles: true }));
           el.dispatchEvent(new Event('change', { bubbles: true }));
           return true;
         }
-        if (!trySet()) setTimeout(trySet, 500);
+        if (!trySet()) { setTimeout(trySet, 500); setTimeout(trySet, 1500); }
       }
     });
   </script>

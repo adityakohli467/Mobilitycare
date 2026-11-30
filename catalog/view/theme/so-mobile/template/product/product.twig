@@ -977,21 +977,20 @@ body.quote-modal-open .popup-marketing {
                         portalId: "443388967",
                         formId: "55944d41-a797-431d-b316-82e8b7a578bf",
                         target: "#hubspotForm-custom-quote",
-                        onFormReady: function($form) {
-                          var formEl = ($form && $form.length) ? $form[0] : $form;
-                          var setField = function (name, value) {
-                            function trySet() {
-                              var el = formEl.querySelector('input[name="' + name + '"]');
-                              if (!el) return false;
-                              var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-                              nativeSetter.call(el, value);
-                              el.dispatchEvent(new Event('input', { bubbles: true }));
-                              el.dispatchEvent(new Event('change', { bubbles: true }));
-                              return true;
-                            }
-                            if (!trySet()) setTimeout(trySet, 500);
-                          };
-                          setField('product_name', "{{ heading_title|e('js') }}");
+                        onFormReady: function() {
+                          function setField(name, value) {
+                            var c = document.getElementById('hubspotForm-custom-quote');
+                            var el = c ? c.querySelector('input[name="' + name + '"]') : null;
+                            if (!el) { try { var f = c.querySelector('iframe'); el = f.contentDocument.querySelector('input[name="' + name + '"]'); } catch(e){} }
+                            if (!el) return false;
+                            var ns = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                            ns.call(el, value);
+                            el.dispatchEvent(new Event('input', { bubbles: true }));
+                            el.dispatchEvent(new Event('change', { bubbles: true }));
+                            return true;
+                          }
+                          function tryAll() { return setField('product_name', "{{ heading_title|e('js') }}"); }
+                          if (!tryAll()) { setTimeout(tryAll, 500); setTimeout(tryAll, 1500); }
                         }
                       });
                     </script>
@@ -1022,21 +1021,20 @@ body.quote-modal-open .popup-marketing {
             formId: "22a46276-8db7-451b-9599-592059421728",
             region: "ap1",
             target: "#hubspotForm-custom-quote-vm",
-            onFormReady: function($form) {
-              var formEl = ($form && $form.length) ? $form[0] : $form;
-              var setField = function (name, value) {
-                function trySet() {
-                  var el = formEl.querySelector('input[name="' + name + '"]');
-                  if (!el) return false;
-                  var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-                  nativeSetter.call(el, value);
-                  el.dispatchEvent(new Event('input', { bubbles: true }));
-                  el.dispatchEvent(new Event('change', { bubbles: true }));
-                  return true;
-                }
-                if (!trySet()) setTimeout(trySet, 500);
-              };
-              setField('product_name', "{{ heading_title|e('js') }}");
+            onFormReady: function() {
+              function setField(name, value) {
+                var c = document.getElementById('hubspotForm-custom-quote-vm');
+                var el = c ? c.querySelector('input[name="' + name + '"]') : null;
+                if (!el) { try { var f = c.querySelector('iframe'); el = f.contentDocument.querySelector('input[name="' + name + '"]'); } catch(e){} }
+                if (!el) return false;
+                var ns = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                ns.call(el, value);
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+                return true;
+              }
+              function tryAll() { return setField('product_name', "{{ heading_title|e('js') }}"); }
+              if (!tryAll()) { setTimeout(tryAll, 500); setTimeout(tryAll, 1500); }
             }
           });
         </script>
@@ -1071,23 +1069,25 @@ body.quote-modal-open .popup-marketing {
                 formId: "a8dbca29-415b-4cba-a37b-98ff429d1bec",
                 region: "ap1",
                 target: "#hubspotForm-ask-question",
-                onFormReady: function($form) {
-                  var formEl = ($form && $form.length) ? $form[0] : $form;
-                  var setField = function (name, value) {
-                    function trySet() {
-                      var el = formEl.querySelector('input[name="' + name + '"]');
-                      if (!el) return false;
-                      var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-                      nativeSetter.call(el, value);
-                      el.dispatchEvent(new Event('input', { bubbles: true }));
-                      el.dispatchEvent(new Event('change', { bubbles: true }));
-                      return true;
-                    }
-                    if (!trySet()) setTimeout(trySet, 500);
-                  };
-                  setField('product_id', "{{ product_id }}");
-                  setField('product_name', "{{ heading_title|e('js') }}");
-                  setField('product_url', window.location.href);
+                onFormReady: function() {
+                  function setField(name, value) {
+                    var c = document.getElementById('hubspotForm-ask-question');
+                    var el = c ? c.querySelector('input[name="' + name + '"]') : null;
+                    if (!el) { try { var f = c.querySelector('iframe'); el = f.contentDocument.querySelector('input[name="' + name + '"]'); } catch(e){} }
+                    if (!el) return false;
+                    var ns = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                    ns.call(el, value);
+                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                    el.dispatchEvent(new Event('change', { bubbles: true }));
+                    return true;
+                  }
+                  function tryAll() {
+                    var ok = setField('product_id', "{{ product_id }}");
+                    ok = setField('product_name', "{{ heading_title|e('js') }}") && ok;
+                    ok = setField('product_url', window.location.href) && ok;
+                    return ok;
+                  }
+                  if (!tryAll()) { setTimeout(tryAll, 500); setTimeout(tryAll, 1500); }
                 }
               });
             </script>

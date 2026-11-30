@@ -209,31 +209,30 @@
                     <div id="hubspotForm-custom-quote-home" class="hubspot-form-embed"></div>
                     <script charset="utf-8" type="text/javascript" src="//js-ap1.hsforms.net/forms/embed/v2.js"></script>
                     <script>
-                      var mcQuoteForm = null;
+                      var mcQuoteFormReady = false;
                       function mcSetQuoteFields() {
-                        if (!mcQuoteForm) { return; }
-                        var formEl = (mcQuoteForm && mcQuoteForm.length) ? mcQuoteForm[0] : mcQuoteForm;
-                        var setField = function (name, value) {
-                          function trySet() {
-                            var el = formEl.querySelector('input[name="' + name + '"]');
-                            if (!el) return false;
-                            var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-                            nativeSetter.call(el, value);
-                            el.dispatchEvent(new Event('input', { bubbles: true }));
-                            el.dispatchEvent(new Event('change', { bubbles: true }));
-                            return true;
-                          }
-                          if (!trySet()) setTimeout(trySet, 500);
-                        };
-                        setField('product_name', window.mcQuoteProductName || '');
+                        if (!mcQuoteFormReady) { return; }
+                        function setField(name, value) {
+                          var c = document.getElementById('hubspotForm-custom-quote-home');
+                          var el = c ? c.querySelector('input[name="' + name + '"]') : null;
+                          if (!el) { try { var f = c.querySelector('iframe'); el = f.contentDocument.querySelector('input[name="' + name + '"]'); } catch(e){} }
+                          if (!el) return false;
+                          var ns = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                          ns.call(el, value);
+                          el.dispatchEvent(new Event('input', { bubbles: true }));
+                          el.dispatchEvent(new Event('change', { bubbles: true }));
+                          return true;
+                        }
+                        function tryAll() { return setField('product_name', window.mcQuoteProductName || ''); }
+                        if (!tryAll()) { setTimeout(tryAll, 500); setTimeout(tryAll, 1500); }
                       }
                       hbspt.forms.create({
                         region: "ap1",
                         portalId: "443388967",
                         formId: "55944d41-a797-431d-b316-82e8b7a578bf",
                         target: "#hubspotForm-custom-quote-home",
-                        onFormReady: function($form) {
-                          mcQuoteForm = $form;
+                        onFormReady: function() {
+                          mcQuoteFormReady = true;
                           mcSetQuoteFields();
                         }
                       });

@@ -23,22 +23,24 @@
             formId: "9445e236-7201-4912-b620-a2b9e86f4f6e",
             region: "ap1",
             target: "#hubspotForm-find-dealer-modal",
-            onFormReady: function($form) {
-              var formEl = ($form && $form.length) ? $form[0] : $form;
-              var setField = function (name, value) {
-                function trySet() {
-                  var el = formEl.querySelector('input[name="' + name + '"]');
-                  if (!el) return false;
-                  var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-                  nativeSetter.call(el, value);
-                  el.dispatchEvent(new Event('input', { bubbles: true }));
-                  el.dispatchEvent(new Event('change', { bubbles: true }));
-                  return true;
-                }
-                if (!trySet()) setTimeout(trySet, 500);
-              };
-              setField('product_name', "{{ heading_title|default('')|e('js') }}");
-              setField('product_url', window.location.href);
+            onFormReady: function() {
+              function setField(name, value) {
+                var c = document.getElementById('hubspotForm-find-dealer-modal');
+                var el = c ? c.querySelector('input[name="' + name + '"]') : null;
+                if (!el) { try { var f = c.querySelector('iframe'); el = f.contentDocument.querySelector('input[name="' + name + '"]'); } catch(e){} }
+                if (!el) return false;
+                var ns = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                ns.call(el, value);
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+                return true;
+              }
+              function tryAll() {
+                var ok = setField('product_name', "{{ heading_title|default('')|e('js') }}");
+                ok = setField('product_url', window.location.href) && ok;
+                return ok;
+              }
+              if (!tryAll()) { setTimeout(tryAll, 500); setTimeout(tryAll, 1500); }
             }
           });
         </script>
