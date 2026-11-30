@@ -124,7 +124,7 @@
     {{ product|json_encode(constant('JSON_PRETTY_PRINT')) }}
 </pre>
     {% if product.display_custom_quote == 1 %}
-    <button type="button" class="btn btn-button" onclick="openMobileModal({{ product.product_id }}, '{{ product.name|e('js') }}')" title="Get Your Custom Quote" style="background-color: #d9534f; color: white; padding: 8px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 11px; white-space: nowrap;">
+    <button type="button" class="btn btn-button" onclick="openModal({{ product.product_id }}, '{{ product.name|e('js') }}')" title="Get Your Custom Quote" style="background-color: #d9534f; color: white; padding: 8px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 11px; white-space: nowrap;">
         <span><i class="fa fa-cart-plus" aria-hidden="true"></i> Get Custom Quote</span>
     </button>
     {% endif %}
@@ -322,11 +322,8 @@
         }
 </style>
 <script>
-var _mcHomeFormReady = false;
-
-function openMobileModal(productId, productName) {
+function openModal(productId, productName) {
     productName = productName || '';
-    console.log("prod name",productName);
 
     $('#mcHomeQuoteProductLabel').val(productName);
 
@@ -336,23 +333,21 @@ function openMobileModal(productId, productName) {
 
     $('#mcHomeQuoteFormLoading').show();
     $('#hubspotForm-custom-quote-home').html('');
-    _mcHomeFormReady = false;
 
     hbspt.forms.create({
         region: "ap1",
         portalId: "443388967",
         formId: "55944d41-a797-431d-b316-82e8b7a578bf",
-        target: "#hubspotForm-custom-quote-home",
-        onFormReady: function() {
-            _mcHomeFormReady = true;
-            $('#mcHomeQuoteFormLoading').hide();
-        }
+        target: "#hubspotForm-custom-quote-home"
     });
 
     $('#customQuoteModal').modal('show');
 
     setTimeout(function() {
-        if (!_mcHomeFormReady) { $('#mcHomeQuoteFormLoading').hide(); }
+        $('#mcHomeQuoteFormLoading').hide();
+    }, 4000);
+
+    setTimeout(function() {
         var clean = new URL(window.location.href);
         clean.searchParams.delete('product_name');
         window.history.replaceState(null, '', clean.toString());

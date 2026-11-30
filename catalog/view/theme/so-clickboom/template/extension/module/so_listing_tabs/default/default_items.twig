@@ -342,8 +342,6 @@
 {% endif %}
 
 <script>
-var _mcHomeFormReady = false;
-
 function openModal(productId, productName) {
     productName = productName || '';
 
@@ -355,23 +353,21 @@ function openModal(productId, productName) {
 
     $('#mcHomeQuoteFormLoading').show();
     $('#hubspotForm-custom-quote-home').html('');
-    _mcHomeFormReady = false;
 
     hbspt.forms.create({
         region: "ap1",
         portalId: "443388967",
         formId: "55944d41-a797-431d-b316-82e8b7a578bf",
-        target: "#hubspotForm-custom-quote-home",
-        onFormReady: function() {
-            _mcHomeFormReady = true;
-            $('#mcHomeQuoteFormLoading').hide();
-        }
+        target: "#hubspotForm-custom-quote-home"
     });
 
     $('#customQuoteModal').modal('show');
 
     setTimeout(function() {
-        if (!_mcHomeFormReady) { $('#mcHomeQuoteFormLoading').hide(); }
+        $('#mcHomeQuoteFormLoading').hide();
+    }, 4000);
+
+    setTimeout(function() {
         var clean = new URL(window.location.href);
         clean.searchParams.delete('product_name');
         window.history.replaceState(null, '', clean.toString());
