@@ -959,7 +959,6 @@ body.quote-modal-open .popup-marketing {
 
 <script>
 (function() {
-    window._mcOrigUrl = window.location.href;
     var u = new URL(window.location.href);
     u.searchParams.set('product_name', "{{ heading_title|e('js') }}");
     window.history.replaceState(null, '', u.toString());
@@ -1068,12 +1067,6 @@ body.quote-modal-open .popup-marketing {
 </div>
 {{ so_askquestion_modal }}
 
-{# Restore original URL after HubSpot has read the query params #}
-<script>
-setTimeout(function() {
-    if (window._mcOrigUrl) { window.history.replaceState(null, '', window._mcOrigUrl); delete window._mcOrigUrl; }
-}, 3000);
-</script>
 
 <div id="toastMessage" class="toast"></div>
   <div id="loaderOverlay" class="loader-overlay">
