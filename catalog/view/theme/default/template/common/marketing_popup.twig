@@ -116,8 +116,16 @@
         var formEl = ($form && $form.length) ? $form[0] : $form;
         var titleEl = document.querySelector('.title-product h1') || document.querySelector('h1');
         var productName = titleEl ? titleEl.textContent.trim() : '';
-        var el = formEl.querySelector('input[name="product_name"]');
-        if (el) { el.value = productName; }
+        function trySet() {
+          var el = formEl.querySelector('input[name="product_name"]');
+          if (!el) return false;
+          var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+          nativeSetter.call(el, productName);
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+          return true;
+        }
+        if (!trySet()) setTimeout(trySet, 500);
       }
     });
   </script>

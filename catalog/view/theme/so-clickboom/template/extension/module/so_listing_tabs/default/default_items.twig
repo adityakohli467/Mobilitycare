@@ -230,11 +230,18 @@
                       var mcQuoteForm = null;
                       function mcSetQuoteFields() {
                         if (!mcQuoteForm) { return; }
-                        // HubSpot passes $form as a jQuery object; normalise to jQuery for lookups
-                        var $form = (window.jQuery && mcQuoteForm instanceof window.jQuery) ? mcQuoteForm : window.jQuery(mcQuoteForm);
+                        var formEl = (mcQuoteForm && mcQuoteForm.length) ? mcQuoteForm[0] : mcQuoteForm;
                         var setField = function (name, value) {
-                          var $el = $form.find('[name="' + name + '"]');
-                          if ($el.length) { $el.val(value).trigger('input').trigger('change'); }
+                          function trySet() {
+                            var el = formEl.querySelector('input[name="' + name + '"]');
+                            if (!el) return false;
+                            var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                            nativeSetter.call(el, value);
+                            el.dispatchEvent(new Event('input', { bubbles: true }));
+                            el.dispatchEvent(new Event('change', { bubbles: true }));
+                            return true;
+                          }
+                          if (!trySet()) setTimeout(trySet, 500);
                         };
                         setField('product_name', window.mcQuoteProductName || '');
                       }

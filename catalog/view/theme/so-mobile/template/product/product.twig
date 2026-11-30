@@ -980,8 +980,16 @@ body.quote-modal-open .popup-marketing {
                         onFormReady: function($form) {
                           var formEl = ($form && $form.length) ? $form[0] : $form;
                           var setField = function (name, value) {
-                            var el = formEl.querySelector('input[name="' + name + '"]');
-                            if (el) { el.value = value; }
+                            function trySet() {
+                              var el = formEl.querySelector('input[name="' + name + '"]');
+                              if (!el) return false;
+                              var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                              nativeSetter.call(el, value);
+                              el.dispatchEvent(new Event('input', { bubbles: true }));
+                              el.dispatchEvent(new Event('change', { bubbles: true }));
+                              return true;
+                            }
+                            if (!trySet()) setTimeout(trySet, 500);
                           };
                           setField('product_name', "{{ heading_title|e('js') }}");
                         }
@@ -1017,8 +1025,16 @@ body.quote-modal-open .popup-marketing {
             onFormReady: function($form) {
               var formEl = ($form && $form.length) ? $form[0] : $form;
               var setField = function (name, value) {
-                var el = formEl.querySelector('input[name="' + name + '"]');
-                if (el) { el.value = value; }
+                function trySet() {
+                  var el = formEl.querySelector('input[name="' + name + '"]');
+                  if (!el) return false;
+                  var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                  nativeSetter.call(el, value);
+                  el.dispatchEvent(new Event('input', { bubbles: true }));
+                  el.dispatchEvent(new Event('change', { bubbles: true }));
+                  return true;
+                }
+                if (!trySet()) setTimeout(trySet, 500);
               };
               setField('product_name', "{{ heading_title|e('js') }}");
             }
@@ -1058,8 +1074,16 @@ body.quote-modal-open .popup-marketing {
                 onFormReady: function($form) {
                   var formEl = ($form && $form.length) ? $form[0] : $form;
                   var setField = function (name, value) {
-                    var el = formEl.querySelector('input[name="' + name + '"]');
-                    if (el) { el.value = value; }
+                    function trySet() {
+                      var el = formEl.querySelector('input[name="' + name + '"]');
+                      if (!el) return false;
+                      var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+                      nativeSetter.call(el, value);
+                      el.dispatchEvent(new Event('input', { bubbles: true }));
+                      el.dispatchEvent(new Event('change', { bubbles: true }));
+                      return true;
+                    }
+                    if (!trySet()) setTimeout(trySet, 500);
                   };
                   setField('product_id', "{{ product_id }}");
                   setField('product_name', "{{ heading_title|e('js') }}");
