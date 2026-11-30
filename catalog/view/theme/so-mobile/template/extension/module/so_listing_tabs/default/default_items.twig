@@ -211,18 +211,6 @@
                     </div>
                     <div id="hubspotForm-custom-quote-home" class="hubspot-form-embed"></div>
                     <script charset="utf-8" type="text/javascript" src="//js-ap1.hsforms.net/forms/embed/v2.js"></script>
-                    <script>
-                      function mcCreateHomeQuoteForm() {
-                        document.getElementById('hubspotForm-custom-quote-home').innerHTML = '';
-                        hbspt.forms.create({
-                          region: "ap1",
-                          portalId: "443388967",
-                          formId: "55944d41-a797-431d-b316-82e8b7a578bf",
-                          target: "#hubspotForm-custom-quote-home"
-                        });
-                      }
-                      mcCreateHomeQuoteForm();
-                    </script>
                     
         <div id="loaderOverlay" class="loader-overlay">
         <div class="loader"></div>
@@ -332,16 +320,25 @@
 </style>
 <script>
 function openModal(productId, productName) {
-    productName = productName || ('Product #' + productId);
+    productName = productName || '';
+
+    var label = document.getElementById('mcHomeQuoteProductLabel');
+    if (label) { label.value = productName; }
 
     var u = new URL(window.location.href);
     u.searchParams.set('product_name', productName);
     window.history.replaceState(null, '', u.toString());
 
-    var label = document.getElementById('mcHomeQuoteProductLabel');
-    if (label) { label.value = productName; }
-
-    if (typeof mcCreateHomeQuoteForm === 'function') { mcCreateHomeQuoteForm(); }
+    var container = document.getElementById('hubspotForm-custom-quote-home');
+    if (container) {
+        container.innerHTML = '';
+        hbspt.forms.create({
+            region: "ap1",
+            portalId: "443388967",
+            formId: "55944d41-a797-431d-b316-82e8b7a578bf",
+            target: "#hubspotForm-custom-quote-home"
+        });
+    }
 
     $('#customQuoteModal').modal('show');
 
@@ -349,7 +346,7 @@ function openModal(productId, productName) {
         var clean = new URL(window.location.href);
         clean.searchParams.delete('product_name');
         window.history.replaceState(null, '', clean.toString());
-    }, 3000);
+    }, 5000);
 }
 
  $('.loader-overlay').hide();
