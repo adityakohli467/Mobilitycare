@@ -1,6 +1,21 @@
 <?php
 class ControllerInformationMarketingPopup extends Controller {
 
+  // Returns the product name for an id (used when a banner calls openModal(id) without a name)
+  public function productName() {
+    $json = ['name' => ''];
+    $product_id = isset($this->request->get['product_id']) ? (int)$this->request->get['product_id'] : 0;
+    if ($product_id > 0) {
+      $this->load->model('catalog/product');
+      $info = $this->model_catalog_product->getProduct($product_id);
+      if ($info) {
+        $json['name'] = html_entity_decode($info['name'], ENT_QUOTES, 'UTF-8');
+      }
+    }
+    $this->response->addHeader('Content-Type: application/json');
+    $this->response->setOutput(json_encode($json));
+  }
+
   public function submit() {
     $this->load->language('information/contact');
     $json = [];

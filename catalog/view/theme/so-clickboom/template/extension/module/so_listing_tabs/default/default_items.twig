@@ -349,6 +349,17 @@
 
 <script>
 function openModal(productId, productName) {
+    // Banners may call openModal(id) with no name: look the name up by id first
+    if (!productName && productId) {
+        $.getJSON('index.php?route=information/marketingpopup/productName&product_id=' + encodeURIComponent(productId))
+            .done(function (r) { openModalWithName(productId, (r && r.name) || ''); })
+            .fail(function () { openModalWithName(productId, ''); });
+        return;
+    }
+    openModalWithName(productId, productName);
+}
+
+function openModalWithName(productId, productName) {
     productName = productName || '';
 
     $('#mcHomeQuoteProductLabel').val(productName);
