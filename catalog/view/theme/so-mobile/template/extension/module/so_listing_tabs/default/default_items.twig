@@ -193,7 +193,7 @@
 		{% endfor %}
 	{% endif %}
 </div>
-
+{% if moduleid =='1284' %}
 <div class="modal fade" id="customQuoteModal" tabindex="-1" role="dialog" aria-labelledby="customQuoteModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -226,6 +226,9 @@
         </div>
     </div>
      </div>
+  {% endif %}   
+     
+     
    <div id="toastMessage" class="toast"></div>
 {% if type_show == 'slider' %}
 <script type="text/javascript">

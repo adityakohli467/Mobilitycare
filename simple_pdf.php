@@ -2,6 +2,7 @@
 // File: check_events.php (place in OpenCart root)
 // Visit: yourstore.com/check_events.php
 
+
 require_once('config.php');
 
 // Database connection
